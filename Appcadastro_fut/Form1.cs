@@ -18,17 +18,14 @@ namespace Appcadastro_fut
 
         private void Form1_Load(object sender, EventArgs e)
         {
-            // Tipo da figurinha
             cmbTipo.Items.Add("Comum");
             cmbTipo.Items.Add("Especial");
 
-            // Lista de seleções da Copa do Mundo 2026
             string[] selecoes = {
                 "Alemanha", "Argentina", "Bélgica", "Brasil", "Canadá",
                 "Croácia", "Equador", "Espanha", "EUA", "França",
                 "Inglaterra", "Itália", "Japão", "México", "Holanda",
                 "Portugal", "Uruguai", "Marrocos"
-                // adicione as demais conforme necessário
             };
 
             foreach (string s in selecoes)
@@ -57,12 +54,12 @@ namespace Appcadastro_fut
                     continue;
 
                 dgvFigurinhas.Rows.Add(
-                    dados[0], // código
-                    dados[1], // seleção
-                    dados[2], // jogador
-                    dados[3], // tipo
-                    dados[4], // obtido
-                    dados[5]  // desejado
+                    dados[0],
+                    dados[1], 
+                    dados[2],
+                    dados[3], 
+                    dados[4], 
+                    dados[5]  
                 );
             }
         }
@@ -90,7 +87,6 @@ namespace Appcadastro_fut
             if (e.RowIndex < 0)
                 return;
 
-            // Ignora a linha "nova linha" (vazia) ou células sem valor
             if (dgvFigurinhas.Rows[e.RowIndex].Cells[0].Value == null)
                 return;
 
@@ -106,7 +102,6 @@ namespace Appcadastro_fut
             {
                 string[] dados = linha.Split(';');
 
-                // Proteção: ignora linhas com formato inválido
                 if (dados.Length < 7)
                     continue;
 
@@ -145,7 +140,6 @@ namespace Appcadastro_fut
             if (!JogadorValido())
                 return;
 
-            // Verifica se o código já existe (evita duplicidade)
             if (File.Exists(arquivo))
             {
                 var linhas = File.ReadAllLines(arquivo);
@@ -291,7 +285,6 @@ namespace Appcadastro_fut
 
         private string caminhoImagem = "";
 
-        // Verifica se todos os campos obrigatórios foram preenchidos
         private bool CamposValidos()
         {
             if (!chkPossui.Checked && !chkDesejado.Checked)
@@ -321,8 +314,6 @@ namespace Appcadastro_fut
             return true;
         }
 
-        // Monta a linha no formato:
-        // Codigo;Selecao;Jogador;Tipo;Possui;Desejado;CaminhoImagem
         private string MontarLinha()
         {
             return
@@ -339,7 +330,6 @@ namespace Appcadastro_fut
         {
 
         }
-        // Verifica se o jogador já está cadastrado em outra seleção
         private bool JogadorValido()
         {
             if (!File.Exists(arquivo))
@@ -358,11 +348,9 @@ namespace Appcadastro_fut
                 if (dados.Length < 7)
                     continue;
 
-                // Ignora a própria figurinha (importante na hora de Alterar)
                 if (dados[0] == codigoAtual)
                     continue;
 
-                // Mesmo nome de jogador, mas seleção diferente = inválido
                 if (dados[2].Equals(jogador, StringComparison.OrdinalIgnoreCase)
                     && dados[1] != selecao)
                 {
@@ -387,7 +375,6 @@ namespace Appcadastro_fut
             if (chkDesejado.Checked)
                 chkPossui.Checked = false;
         }
-        // Impede cadastrar uma figurinha repetida que o usuário já possui
         private bool FigurinhaJaPossuida()
         {
             if (!File.Exists(arquivo))
@@ -406,7 +393,6 @@ namespace Appcadastro_fut
                 if (dados.Length < 7)
                     continue;
 
-                // Ignora a própria figurinha (caso seja Alterar)
                 if (dados[0] == codigoAtual)
                     continue;
 
@@ -470,17 +456,11 @@ namespace Appcadastro_fut
                 return;
             }
 
-            // Monta a query: ex -> "Neymar Brasil figurinha Copa 2026"
             string query = $"{jogador} {selecao} figurinha Copa 2026";
 
-            // Codifica espaços e caracteres especiais para a URL
             string urlEncoded = Uri.EscapeDataString(query);
 
             string url = $"https://www.google.com/search?q={urlEncoded}&tbm=isch";
-            //                                                         ^^^^^^^^^^
-            //                              tbm=isch = aba de Imagens do Google
-
-            // Abre no navegador padrão do sistema
             System.Diagnostics.Process.Start(url);
         }
     }

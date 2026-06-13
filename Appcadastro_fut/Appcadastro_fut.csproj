@@ -104,5 +104,20 @@
   <ItemGroup>
     <None Include="Resources\fundo2026.png" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\transferir %283%29.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\transferir %282%29.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\transferir %281%29.jpg" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Captura de tela 2026-06-12 170844.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="Resources\Captura de tela 2026-06-12 171230.png" />
+  </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />
 </Project>

@@ -12,9 +12,9 @@ namespace Appcadastro_fut.Properties {
     using System;
     
     
-    // 
-    //   Uma classe de recurso de tipo de alta segurança, para pesquisar cadeias de caracteres localizadas etc.
-    // 
+    /// <summary>
+    ///   Uma classe de recurso de tipo de alta segurança, para pesquisar cadeias de caracteres localizadas etc.
+    /// </summary>
     // Essa classe foi gerada automaticamente pela classe StronglyTypedResourceBuilder
     // através de uma ferramenta como ResGen ou Visual Studio.
     // Para adicionar ou remover um associado, edite o arquivo .ResX e execute ResGen novamente
@@ -32,9 +32,9 @@ namespace Appcadastro_fut.Properties {
         internal Resources() {
         }
         
-        // 
-        //   Retorna a instância de ResourceManager armazenada em cache usada por essa classe.
-        // 
+        /// <summary>
+        ///   Retorna a instância de ResourceManager armazenada em cache usada por essa classe.
+        /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
         internal static global::System.Resources.ResourceManager ResourceManager {
             get {
@@ -46,10 +46,10 @@ namespace Appcadastro_fut.Properties {
             }
         }
         
-        // 
-        //   Substitui a propriedade CurrentUICulture do thread atual para todas as
-        //   pesquisas de recursos que usam essa classe de recurso de tipo de alta segurança.
-        // 
+        /// <summary>
+        ///   Substitui a propriedade CurrentUICulture do thread atual para todas as
+        ///   pesquisas de recursos que usam essa classe de recurso de tipo de alta segurança.
+        /// </summary>
         [global::System.ComponentModel.EditorBrowsableAttribute(global::System.ComponentModel.EditorBrowsableState.Advanced)]
         internal static global::System.Globalization.CultureInfo Culture {
             get {
@@ -60,9 +60,9 @@ namespace Appcadastro_fut.Properties {
             }
         }
         
-        // 
-        //   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
-        // 
+        /// <summary>
+        ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap banner2026_largo {
             get {
                 object obj = ResourceManager.GetObject("banner2026-largo", resourceCulture);
@@ -70,12 +70,62 @@ namespace Appcadastro_fut.Properties {
             }
         }
         
-        // 
-        //   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
-        // 
+        /// <summary>
+        ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Captura_de_tela_2026_06_12_170844 {
+            get {
+                object obj = ResourceManager.GetObject("Captura de tela 2026-06-12 170844", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap Captura_de_tela_2026_06_12_171230 {
+            get {
+                object obj = ResourceManager.GetObject("Captura de tela 2026-06-12 171230", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
+        /// </summary>
         internal static System.Drawing.Bitmap fundo2026 {
             get {
                 object obj = ResourceManager.GetObject("fundo2026", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap transferir__1_ {
+            get {
+                object obj = ResourceManager.GetObject("transferir (1)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap transferir__2_ {
+            get {
+                object obj = ResourceManager.GetObject("transferir (2)", resourceCulture);
+                return ((System.Drawing.Bitmap)(obj));
+            }
+        }
+        
+        /// <summary>
+        ///   Consulta um recurso localizado do tipo System.Drawing.Bitmap.
+        /// </summary>
+        internal static System.Drawing.Bitmap transferir__3_ {
+            get {
+                object obj = ResourceManager.GetObject("transferir (3)", resourceCulture);
                 return ((System.Drawing.Bitmap)(obj));
             }
         }

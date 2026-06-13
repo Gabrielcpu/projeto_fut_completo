@@ -28,8 +28,8 @@
         // 
         private void InitializeComponent()
         {
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle3 = new System.Windows.Forms.DataGridViewCellStyle();
-            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle4 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle1 = new System.Windows.Forms.DataGridViewCellStyle();
+            System.Windows.Forms.DataGridViewCellStyle dataGridViewCellStyle2 = new System.Windows.Forms.DataGridViewCellStyle();
             this.txtCodigo = new System.Windows.Forms.TextBox();
             this.chkPossui = new System.Windows.Forms.CheckBox();
             this.label1 = new System.Windows.Forms.Label();
@@ -73,7 +73,7 @@
             this.chkPossui.AutoSize = true;
             this.chkPossui.Font = new System.Drawing.Font("Segoe UI", 8.25F);
             this.chkPossui.ForeColor = System.Drawing.Color.White;
-            this.chkPossui.Location = new System.Drawing.Point(23, 249);
+            this.chkPossui.Location = new System.Drawing.Point(24, 238);
             this.chkPossui.Name = "chkPossui";
             this.chkPossui.Size = new System.Drawing.Size(143, 23);
             this.chkPossui.TabIndex = 3;
@@ -185,7 +185,7 @@
             this.btnLimpar.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnLimpar.Font = new System.Drawing.Font("Segoe UI", 8.25F);
             this.btnLimpar.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(40)))), ((int)(((byte)(80)))));
-            this.btnLimpar.Location = new System.Drawing.Point(282, 237);
+            this.btnLimpar.Location = new System.Drawing.Point(282, 238);
             this.btnLimpar.Name = "btnLimpar";
             this.btnLimpar.Size = new System.Drawing.Size(75, 23);
             this.btnLimpar.TabIndex = 11;
@@ -196,18 +196,18 @@
             // dgvFigurinhas
             // 
             this.dgvFigurinhas.AllowUserToAddRows = false;
-            dataGridViewCellStyle3.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(241)))), ((int)(((byte)(251)))));
-            this.dgvFigurinhas.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle3;
-            this.dgvFigurinhas.BackgroundColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(40)))), ((int)(((byte)(80)))));
+            dataGridViewCellStyle1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(230)))), ((int)(((byte)(241)))), ((int)(((byte)(251)))));
+            this.dgvFigurinhas.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
+            this.dgvFigurinhas.BackgroundColor = System.Drawing.SystemColors.Window;
             this.dgvFigurinhas.BorderStyle = System.Windows.Forms.BorderStyle.None;
-            dataGridViewCellStyle4.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
-            dataGridViewCellStyle4.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(158)))), ((int)(((byte)(117)))));
-            dataGridViewCellStyle4.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
-            dataGridViewCellStyle4.ForeColor = System.Drawing.Color.White;
-            dataGridViewCellStyle4.SelectionBackColor = System.Drawing.SystemColors.Highlight;
-            dataGridViewCellStyle4.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
-            dataGridViewCellStyle4.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
-            this.dgvFigurinhas.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle4;
+            dataGridViewCellStyle2.Alignment = System.Windows.Forms.DataGridViewContentAlignment.MiddleLeft;
+            dataGridViewCellStyle2.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(29)))), ((int)(((byte)(158)))), ((int)(((byte)(117)))));
+            dataGridViewCellStyle2.Font = new System.Drawing.Font("Microsoft Sans Serif", 7.8F, System.Drawing.FontStyle.Regular, System.Drawing.GraphicsUnit.Point, ((byte)(0)));
+            dataGridViewCellStyle2.ForeColor = System.Drawing.Color.White;
+            dataGridViewCellStyle2.SelectionBackColor = System.Drawing.SystemColors.Highlight;
+            dataGridViewCellStyle2.SelectionForeColor = System.Drawing.SystemColors.HighlightText;
+            dataGridViewCellStyle2.WrapMode = System.Windows.Forms.DataGridViewTriState.True;
+            this.dgvFigurinhas.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             this.dgvFigurinhas.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.AutoSize;
             this.dgvFigurinhas.Columns.AddRange(new System.Windows.Forms.DataGridViewColumn[] {
             this.colCodigo,
@@ -215,14 +215,14 @@
             this.colJogador,
             this.colPossui});
             this.dgvFigurinhas.EnableHeadersVisualStyles = false;
-            this.dgvFigurinhas.Location = new System.Drawing.Point(426, 58);
+            this.dgvFigurinhas.Location = new System.Drawing.Point(403, 67);
             this.dgvFigurinhas.Name = "dgvFigurinhas";
             this.dgvFigurinhas.ReadOnly = true;
             this.dgvFigurinhas.RowHeadersVisible = false;
             this.dgvFigurinhas.RowHeadersWidth = 51;
             this.dgvFigurinhas.RowTemplate.Height = 24;
             this.dgvFigurinhas.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvFigurinhas.Size = new System.Drawing.Size(648, 159);
+            this.dgvFigurinhas.Size = new System.Drawing.Size(239, 454);
             this.dgvFigurinhas.TabIndex = 12;
             this.dgvFigurinhas.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvFigurinhas_CellClick);
             // 
@@ -262,7 +262,7 @@
             // 
             this.btnSelecionarFoto.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(199)))), ((int)(((byte)(117)))));
             this.btnSelecionarFoto.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(36)))), ((int)(((byte)(2)))));
-            this.btnSelecionarFoto.Location = new System.Drawing.Point(260, 426);
+            this.btnSelecionarFoto.Location = new System.Drawing.Point(214, 381);
             this.btnSelecionarFoto.Name = "btnSelecionarFoto";
             this.btnSelecionarFoto.Size = new System.Drawing.Size(143, 35);
             this.btnSelecionarFoto.TabIndex = 14;
@@ -276,9 +276,9 @@
             this.cmbTipo.Items.AddRange(new object[] {
             "Comum",
             "Especial"});
-            this.cmbTipo.Location = new System.Drawing.Point(282, 287);
+            this.cmbTipo.Location = new System.Drawing.Point(256, 280);
             this.cmbTipo.Name = "cmbTipo";
-            this.cmbTipo.Size = new System.Drawing.Size(121, 24);
+            this.cmbTipo.Size = new System.Drawing.Size(101, 24);
             this.cmbTipo.TabIndex = 15;
             this.cmbTipo.SelectedIndexChanged += new System.EventHandler(this.cmbTipo_SelectedIndexChanged);
             // 
@@ -287,7 +287,7 @@
             this.chkDesejado.AutoSize = true;
             this.chkDesejado.Font = new System.Drawing.Font("Segoe UI", 8.25F);
             this.chkDesejado.ForeColor = System.Drawing.Color.White;
-            this.chkDesejado.Location = new System.Drawing.Point(23, 288);
+            this.chkDesejado.Location = new System.Drawing.Point(27, 280);
             this.chkDesejado.Name = "chkDesejado";
             this.chkDesejado.Size = new System.Drawing.Size(87, 23);
             this.chkDesejado.TabIndex = 16;
@@ -335,9 +335,9 @@
             // 
             this.picFoto.BackColor = System.Drawing.Color.White;
             this.picFoto.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.picFoto.Location = new System.Drawing.Point(426, 249);
+            this.picFoto.Location = new System.Drawing.Point(24, 309);
             this.picFoto.Name = "picFoto";
-            this.picFoto.Size = new System.Drawing.Size(648, 212);
+            this.picFoto.Size = new System.Drawing.Size(161, 212);
             this.picFoto.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
             this.picFoto.TabIndex = 13;
             this.picFoto.TabStop = false;
@@ -351,7 +351,7 @@
             this.listaDeFigurinhasToolStripMenuItem});
             this.menuStrip1.Location = new System.Drawing.Point(0, 0);
             this.menuStrip1.Name = "menuStrip1";
-            this.menuStrip1.Size = new System.Drawing.Size(1127, 28);
+            this.menuStrip1.Size = new System.Drawing.Size(686, 28);
             this.menuStrip1.TabIndex = 20;
             this.menuStrip1.Text = "menuStrip1";
             // 
@@ -375,7 +375,7 @@
             // 
             this.button1.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(250)))), ((int)(((byte)(199)))), ((int)(((byte)(117)))));
             this.button1.ForeColor = System.Drawing.Color.FromArgb(((int)(((byte)(65)))), ((int)(((byte)(36)))), ((int)(((byte)(2)))));
-            this.button1.Location = new System.Drawing.Point(260, 385);
+            this.button1.Location = new System.Drawing.Point(214, 331);
             this.button1.Name = "button1";
             this.button1.Size = new System.Drawing.Size(143, 35);
             this.button1.TabIndex = 21;
@@ -388,7 +388,8 @@
             this.AutoScaleDimensions = new System.Drawing.SizeF(8F, 16F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(((int)(((byte)(12)))), ((int)(((byte)(40)))), ((int)(((byte)(80)))));
-            this.ClientSize = new System.Drawing.Size(1127, 533);
+            this.BackgroundImageLayout = System.Windows.Forms.ImageLayout.Zoom;
+            this.ClientSize = new System.Drawing.Size(686, 533);
             this.Controls.Add(this.button1);
             this.Controls.Add(this.txtJogador);
             this.Controls.Add(this.cmbSelecao);
@@ -408,6 +409,7 @@
             this.Controls.Add(this.chkPossui);
             this.Controls.Add(this.txtCodigo);
             this.Controls.Add(this.menuStrip1);
+            this.DoubleBuffered = true;
             this.Name = "Form1";
             this.Text = "Cadastro de Figurinhas — Copa 2026";
             ((System.ComponentModel.ISupportInitialize)(this.dgvFigurinhas)).EndInit();

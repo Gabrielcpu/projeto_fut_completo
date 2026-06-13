@@ -18,49 +18,24 @@ namespace Appcadastro_fut
             return dgvLista.CurrentRow.Cells[0].Value.ToString();
         }
 
-        // =====================================================================
-        // CAMPOS DA CLASSE
-        // =====================================================================
-
-        // Arquivo de dados das figurinhas.
         private readonly string arquivo = "figurinhas.txt";
 
-        // Lista de países distintos extraídos do arquivo.
         private List<string> paises = new List<string>();
 
-        // Todas as figurinhas cadastradas (cada item é um array de campos).
         private List<string[]> figurinhasCadastradas = new List<string[]>();
 
-        // Índice da página atual no álbum (uma página = um país).
         private int paginaAlbum = 0;
 
-        // Máximo de cards exibidos por página no álbum.
         private const int CARDS_POR_PAGINA = 20;
 
-        // ToolTip compartilhado — campo da classe para evitar vazamento de memória.
         private readonly ToolTip toolTip = new ToolTip();
 
-        // Array com todos os PictureBoxes do álbum (pb1 … pb20).
         private PictureBox[] picBoxes;
-
-
-        // =====================================================================
-        // CONSTRUTOR
-        // =====================================================================
 
         public Form3()
         {
             InitializeComponent();
         }
-
-
-        // =====================================================================
-        // EVENTOS DE FORMULÁRIO
-        // =====================================================================
-
-  
-        // Executado quando o formulário é carregado.
-        // Inicializa o array de PictureBoxes, aplica estilo padrão e carrega a grid.
   
         private void Form3_Load_1(object sender, EventArgs e)
         {
@@ -68,26 +43,11 @@ namespace Appcadastro_fut
             CarregarGrid();
         }
 
-
-        // =====================================================================
-        // EVENTOS DE CONTROLES — FILTRO / GRID
-        // =====================================================================
-
- 
-        // Filtra as figurinhas na grid de acordo com nome, status Obtido e/ou Desejado.
-    
         private void btnFiltrar_Click_1(object sender, EventArgs e)
         {
             AplicarFiltroGrid();
         }
 
-
-        // =====================================================================
-        // EVENTOS DE CONTROLES — ÁLBUM / BUSCA FÁCIL
-        // =====================================================================
-
-
-        // Ativa ou desativa o painel de Busca Fácil (álbum visual).
   
         private void checkBox1_CheckedChanged(object sender, EventArgs e)
         {
@@ -97,7 +57,6 @@ namespace Appcadastro_fut
                 PBuscaFacil.Visible = false;
         }
 
-        // Navega para a página anterior do álbum.
         private void btnAnterior_Click(object sender, EventArgs e)
         {
             if (paginaAlbum > 0)
@@ -107,7 +66,6 @@ namespace Appcadastro_fut
             }
         }
 
-        // Navega para a próxima página do álbum.
         private void btnProximo_Click(object sender, EventArgs e)
         {
             if (paginaAlbum < TotalPaginas() - 1)
@@ -117,14 +75,6 @@ namespace Appcadastro_fut
             }
         }
 
-
-        // =====================================================================
-        // LÓGICA — ÁLBUM / BUSCA FÁCIL
-        // =====================================================================
-
-
-        // Carrega os dados do arquivo, organiza por país e exibe a primeira página do álbum.
-
         private void AbrirBuscaFacil()
         {
             PBuscaFacil.Visible = true;
@@ -132,7 +82,6 @@ namespace Appcadastro_fut
             paises.Clear();
             paginaAlbum = 0;
 
-            // Se o arquivo não existe, limpa tudo e desabilita navegação
             if (!File.Exists(arquivo))
             {
                 LimparPictureBoxes();
@@ -146,7 +95,6 @@ namespace Appcadastro_fut
             ExibirPaginaAlbum();
         }
 
-        // Lê o arquivo linha a linha, valida e popula <see cref="figurinhasCadastradas"/> e <see cref="paises"/>.
 
         private void CarregarFigurinhasDoArquivo()
         {
@@ -156,19 +104,17 @@ namespace Appcadastro_fut
 
                 string[] dados = linha.Split(';');
 
-                // Ignora linhas incompletas (precisamos de pelo menos 7 campos)
                 if (dados.Length < 7) continue;
 
                 figurinhasCadastradas.Add(dados);
             }
 
-            // Ordena por País e depois por Nome
             figurinhasCadastradas = figurinhasCadastradas
-                .OrderBy(d => d[1])   // campo [1] = País
-                .ThenBy(d => d[2])    // campo [2] = Nome
+                .OrderBy(d => d[1])   
+                .ThenBy(d => d[2])    
                 .ToList();
 
-            // Lista de países únicos e ordenados
+           
             paises = figurinhasCadastradas
                 .Select(d => d[1])
                 .Distinct()
@@ -177,7 +123,6 @@ namespace Appcadastro_fut
         }
 
   
-        // Exibe no álbum as figurinhas do país correspondente à página atual.
     
         private void ExibirPaginaAlbum()
         {
@@ -196,7 +141,6 @@ namespace Appcadastro_fut
             string paisAtual = paises[paginaAlbum];
             txbPais.Text = paisAtual;
 
-            // Filtra somente as figurinhas do país desta página
             var figurinhasDoPais = figurinhasCadastradas
                 .Where(d => d[1] == paisAtual)
                 .ToList();
@@ -215,14 +159,9 @@ namespace Appcadastro_fut
                 AtribuirToolTip(pb, dados, possui);
             }
 
-            // Habilita/desabilita botões de navegação conforme a posição
             btnAnterior.Enabled = paginaAlbum > 0;
             btnProximo.Enabled = paginaAlbum < paises.Count - 1;
         }
-
-    
-        // Tenta carregar a imagem do caminho informado.
-        // Se o arquivo não existir ou falhar, desenha uma silhueta genérica.
 
         private void AtribuirImagemAoPictureBox(PictureBox pb, string caminho)
         {
@@ -233,13 +172,13 @@ namespace Appcadastro_fut
                     using (var stream = new FileStream(caminho, FileMode.Open, FileAccess.Read))
                     {
                         Image img = Image.FromStream(stream);
-                        pb.Image = (Image)img.Clone(); // Clone necessário para liberar o stream
+                        pb.Image = (Image)img.Clone();
                     }
                     return;
                 }
                 catch
                 {
-                    // Se a imagem estiver corrompida, cai no fallback abaixo
+                    
                 }
             }
 
@@ -247,17 +186,15 @@ namespace Appcadastro_fut
         }
 
 
-        // Aplica cor de fundo verde (possui) ou vermelha (não possui) ao PictureBox.
 
         private void AplicarCorDeStatus(PictureBox pb, bool possui)
         {
             pb.BackColor = possui
-                ? Color.FromArgb(39, 174, 96)   // Verde  — figurinha obtida
-                : Color.FromArgb(192, 57, 43);  // Vermelho — figurinha desejada
+                ? Color.FromArgb(39, 174, 96)   
+                : Color.FromArgb(192, 57, 43);  
         }
 
 
-        // Monta e atribui o texto do ToolTip com as informações da figurinha.
         
         private void AtribuirToolTip(PictureBox pb, string[] dados, bool possui)
         {
@@ -270,16 +207,8 @@ namespace Appcadastro_fut
             toolTip.SetToolTip(pb, info);
         }
 
-        // Retorna o total de páginas do álbum (uma por país).
         private int TotalPaginas() => paises.Count;
 
-
-        // =====================================================================
-        // LÓGICA — GRID / FILTRO
-        // =====================================================================
-
-
-        //Carrega todas as figurinhas do arquivo na DataGridView sem filtro.
  
         private void CarregarGrid()
         {
@@ -308,7 +237,6 @@ namespace Appcadastro_fut
         }
 
  
-        // Filtra a DataGridView conforme o texto digitado e os checkboxes marcados.
    
         private void AplicarFiltroGrid()
         {
@@ -331,34 +259,23 @@ namespace Appcadastro_fut
         }
 
 
-        // Retorna <c>true</c> se a figurinha passa em todos os filtros ativos.
      
         private bool PassaNosFiltos(string[] dados, string nomeFiltro)
         {
-            // Filtro por nome (campo [2])
             if (!string.IsNullOrWhiteSpace(nomeFiltro))
                 if (!dados[2].ToLower().Contains(nomeFiltro))
                     return false;
 
-            // Filtro "Obtida" (campo [4] == "True")
-            if (chkFiltroObtido.Checked && dados[4] != "sim")
+            if (chkFiltroObtido.Checked &&
+                !dados[4].Equals("True", StringComparison.OrdinalIgnoreCase))
                 return false;
 
-            // Filtro "Desejada" (campo [5] == "True")
-            if (chkFiltroDesejado.Checked && dados[5] != "sim")
+            if (chkFiltroDesejado.Checked &&
+                !dados[5].Equals("True", StringComparison.OrdinalIgnoreCase))
                 return false;
 
             return true;
         }
-
-
-        // =====================================================================
-        // HELPERS — PICTURE BOXES
-        // =====================================================================
-
-
-        // Popula o array <see cref="picBoxes"/> e aplica o estilo padrão a cada um.
-
         private void InicializarPictureBoxes()
         {
             picBoxes = new PictureBox[]
@@ -378,7 +295,6 @@ namespace Appcadastro_fut
         }
 
 
-        // Remove imagens e restaura a cor padrão de todos os PictureBoxes.
 
         private void LimparPictureBoxes()
         {
@@ -391,11 +307,9 @@ namespace Appcadastro_fut
             }
         }
 
-        // Gera um bitmap com silhueta genérica de jogador para usar como placeholder.
      
         private Image DesenharSilhueta(int largura, int altura)
         {
-            // Garante dimensões mínimas para não gerar bitmap inválido
             if (largura <= 0) largura = 60;
             if (altura <= 0) altura = 80;
 
@@ -410,21 +324,14 @@ namespace Appcadastro_fut
                     int centroX = largura / 2;
                     int raio = largura / 6;
 
-                    // Cabeça
                     g.FillEllipse(pincel, centroX - raio, (int)(altura * 0.15), raio * 2, raio * 2);
 
-                    // Corpo
                     g.FillEllipse(pincel, centroX - raio * 2, (int)(altura * 0.38), raio * 4, (int)(altura * 0.42));
                 }
             }
 
             return bmp;
         }
-
-
-        // =====================================================================
-        // EVENTOS VAZIOS (gerados pelo designer — mantidos para compatibilidade)
-        // =====================================================================
 
         private void label3_Click(object sender, EventArgs e) { }
         private void label2_Click(object sender, EventArgs e) { }
@@ -538,8 +445,15 @@ namespace Appcadastro_fut
             CarregarGrid();
         }
 
-     
+        private void chkFiltroObtido_CheckedChanged(object sender, EventArgs e)
+        {
+            AplicarFiltroGrid();
+        }
+        
 
-       
+        private void chkFiltroDesejado_CheckedChanged(object sender, EventArgs e)
+        {
+            AplicarFiltroGrid();
+        }
     }
 }
